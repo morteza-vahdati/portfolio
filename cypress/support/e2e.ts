@@ -93,7 +93,7 @@ Cypress.Commands.add("fillContactForm", (data = {}) => {
   cy.get("#contact input[autocomplete='name']").clear().type(name);
   cy.get("#contact input[autocomplete='email']").clear().type(email);
   cy.get("#contact textarea").clear().type(message);
-  cy.get(`#contact button[aria-label='${rating} star${rating > 1 ? "s" : ""}']`).click({
-    force: true,
-  });
+  cy.get("#contact button[aria-label]")
+    .filter(`[aria-label^='${rating}']`)
+    .click({ force: true });
 });

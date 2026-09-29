@@ -1,8 +1,9 @@
 /** LoadingScreen keeps the overlay up for MIN_VISIBLE + FADE_OUT. */
 const INTRO_MS = 2000 + 500;
 
-const LANG_TOGGLE = '[aria-label="Change language"]';
-const THEME_TOGGLE = '[aria-label="Toggle dark/light mode"]';
+const LANG_TO_FA = '[aria-label="Switch language to Persian"]';
+const LANG_TO_EN = '[aria-label="تغییر زبان به انگلیسی"]';
+const THEME_TOGGLE = '[aria-label="Switch between light and dark theme"]';
 
 /** 404 answers a 404 status, which cy.visit treats as a failure by default. */
 const notFound = { failOnStatusCode: false };
@@ -46,7 +47,7 @@ describe("Intro screen", () => {
 describe("Language toggle", () => {
   it("replays the intro over the whole page while switching", () => {
     cy.visitLocale("en");
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
 
     // The reported bug: the overlay never appeared on a language switch.
     cy.get("#intro-screen").should("be.visible");
@@ -74,7 +75,7 @@ describe("Language toggle", () => {
 
   it("updates lang and dir without a full reload", () => {
     cy.visitLocale("fa");
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_EN).click();
     cy.location("pathname").should("eq", "/en");
     cy.get("html", { timeout: INTRO_MS + 2000 }).should(
       "have.attr",
@@ -87,14 +88,14 @@ describe("Language toggle", () => {
   it("keeps the reader on the section they were reading", () => {
     cy.visitLocale("en", "#projects");
     cy.waitForScrollEnd();
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
     cy.location("pathname").should("eq", "/fa");
     cy.hash().should("eq", "#projects");
   });
 
   it("persists the choice in a cookie", () => {
     cy.visitLocale("en");
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
     cy.location("pathname").should("eq", "/fa");
     cy.getCookie("locale").should("have.property", "value", "fa");
   });
@@ -109,11 +110,11 @@ describe("Language toggle", () => {
       (win as unknown as { __sameDocument?: boolean }).__sameDocument = true;
     });
 
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
 
     cy.get("#intro-screen").should("be.visible");
     cy.location("pathname").should("eq", "/fa/no-such-page");
-    cy.contains("صفحه‌ای که به دنبال آن هستید یافت نشد").should("be.visible");
+    cy.contains("این صفحه پیدا نشد").should("be.visible");
     cy.get("html").should("have.attr", "dir", "rtl");
     cy.getCookie("locale").should("have.property", "value", "fa");
 
@@ -126,15 +127,15 @@ describe("Language toggle", () => {
 
   it("switches back and forth on the 404 without reloading", () => {
     cy.visitLocale("fa", "/no-such-page", notFound);
-    cy.get(LANG_TOGGLE).click();
+    cy.contains("nav button", "EN").click();
     cy.location("pathname").should("eq", "/en/no-such-page");
-    cy.contains("Page not found").should("be.visible");
+    cy.contains("We couldn't find that page").should("be.visible");
 
     // The overlay covers the toggle until it lifts; clicking through it would
     // only pass with {force: true}, which would stop testing what a user can do.
     cy.get("#intro-screen", { timeout: INTRO_MS + 2000 }).should("not.exist");
 
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
     cy.location("pathname").should("eq", "/fa/no-such-page");
     cy.get("html").should("have.attr", "dir", "rtl");
   });
@@ -161,7 +162,7 @@ describe("Theme toggle", () => {
     cy.get(THEME_TOGGLE).click();
     cy.get("html").should("have.class", "dark");
 
-    cy.get(LANG_TOGGLE).click();
+    cy.get(LANG_TO_FA).click();
     cy.location("pathname").should("eq", "/fa");
     cy.get("html").should("have.class", "dark");
   });

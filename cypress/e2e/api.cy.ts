@@ -57,7 +57,7 @@ describe("POST /api/contact — bot guards", () => {
     post({ ...VALID, honeypot: "http://spam.example" }, "10.0.1.1").then((res) => {
       expect(res.status).to.eq(400);
       // Deliberately vague: telling a bot which trap it hit helps it past the trap.
-      expect(res.body.error.en).to.eq("Invalid request");
+      expect(res.body.error.en).to.eq("We couldn't understand that request.");
     });
   });
 

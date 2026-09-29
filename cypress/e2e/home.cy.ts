@@ -10,7 +10,7 @@ const SECTIONS = [
 
 const NAV_LABELS = {
   en: ["About", "Skills", "Experience", "Projects", "Contact"],
-  fa: ["درباره من", "مهارت‌ها", "تجربه", "پروژه‌ها", "تماس"],
+  fa: ["درباره من", "مهارت‌ها", "تجربه کاری", "پروژه‌ها", "ارتباط"],
 };
 
 describe("Home (EN)", () => {
@@ -45,6 +45,12 @@ describe("Home (EN)", () => {
       );
     });
   });
+
+  it("shows an accessible skill tooltip on hover", () => {
+    cy.get("#skills [role='progressbar']").first().trigger("mouseover");
+    cy.get("#skills [role='progressbar']").first().should("have.attr", "aria-valuenow");
+    cy.get("[role='tooltip']").should("be.visible");
+  });
 });
 
 describe("Home (FA)", () => {
@@ -76,7 +82,7 @@ describe("Not found", () => {
       .should("eq", 404);
 
     cy.visitLocale("en", "/no-such-page", notFound);
-    cy.contains("Page not found").should("be.visible");
+    cy.contains("We couldn't find that page").should("be.visible");
     cy.get("nav").should("be.visible");
     cy.get("footer").should("exist");
   });
@@ -84,6 +90,6 @@ describe("Not found", () => {
   it("keeps the locale of the requested path", () => {
     cy.visitLocale("fa", "/no-such-page", notFound);
     cy.get("html").should("have.attr", "dir", "rtl");
-    cy.contains("صفحه‌ای که به دنبال آن هستید یافت نشد").should("be.visible");
+    cy.contains("این صفحه پیدا نشد").should("be.visible");
   });
 });

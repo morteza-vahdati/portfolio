@@ -59,7 +59,7 @@ describe("Metadata", () => {
       .should("have.attr", "content")
       .and("eq", "#2563EB");
 
-    cy.get('[aria-label="Toggle dark/light mode"]').click();
+    cy.get('[aria-label="Switch between light and dark theme"]').click();
     cy.get('meta[name="theme-color"]')
       .should("have.attr", "content")
       .and("eq", "#0A0A0B");

@@ -57,6 +57,21 @@ describe("Section navigation (mobile)", () => {
     assertLandedUnderNavbar("about", OFFSET.mobile);
   });
 
+  it("keeps the hero scroll indicator centered at the bottom", () => {
+    cy.get('#hero button[aria-label="Explore the about section"]')
+      .should("be.visible")
+      .then(($button) => {
+        const heroElement = $button[0].closest("#hero");
+        expect(heroElement, "scroll indicator belongs to the hero").to.not.be.null;
+        const heroRect = heroElement!.getBoundingClientRect();
+        const buttonRect = $button[0].getBoundingClientRect();
+        const viewportCenter = $button[0].ownerDocument.documentElement.clientWidth / 2;
+
+        expect(buttonRect.left + buttonRect.width / 2).to.be.closeTo(viewportCenter, 2);
+        expect(buttonRect.bottom).to.be.closeTo(heroRect.bottom - 32, 2);
+    });
+  });
+
   it("opens and closes the hamburger menu", () => {
     cy.get('[aria-label="Open or close menu"]')
       .should("be.visible")

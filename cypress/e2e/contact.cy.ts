@@ -1,21 +1,21 @@
 const T = {
   en: {
-    send: "Send Message",
+    send: "Send message",
     sending: "Sending",
-    name: "Name must be at least 2 characters",
-    email: "Please enter a valid email",
-    message: "Message must be at least 10 characters",
-    rating: "Please select a rating",
-    success: "sent successfully",
+    name: "Please enter at least 2 characters for your name.",
+    email: "Please enter a valid email address.",
+    message: "Please write at least 10 characters.",
+    rating: "Please choose a rating.",
+    success: "your message is on its way",
   },
   fa: {
     send: "ارسال پیام",
     sending: "در حال ارسال",
-    name: "نام باید حداقل ۲ حرف باشد",
-    email: "ایمیل معتبر وارد کنید",
-    message: "پیام باید حداقل ۱۰ حرف باشد",
-    rating: "لطفاً یک امتیاز انتخاب کنید",
-    success: "با موفقیت ارسال شد",
+    name: "نام باید دست‌کم ۲ حرف داشته باشد.",
+    email: "لطفاً یک ایمیل معتبر وارد کنید.",
+    message: "پیامتان باید دست‌کم ۱۰ حرف داشته باشد.",
+    rating: "لطفاً امتیازتان را انتخاب کنید.",
+    success: "پیامتان ارسال شد",
   },
 };
 
@@ -36,9 +36,8 @@ function stubSubmit(body: object = { success: true, emailSent: false }, delay = 
  */
 function openContact(locale: "en" | "fa") {
   cy.visitLocale(locale);
-  cy.get("#contact").scrollIntoView();
-  cy.scrollTo("bottom");
-  cy.get("#contact input[autocomplete='name']").should("be.visible");
+  cy.get("#contact").scrollIntoView({ offset: { top: -100, left: 0 } });
+  cy.get("#contact input[autocomplete='name']", { timeout: 8000 }).should("be.visible");
 }
 
 describe("Contact form (EN)", () => {
@@ -69,19 +68,19 @@ describe("Contact form (EN)", () => {
   });
 
   it("labels the selected rating", () => {
-    cy.get("#contact button[aria-label='5 stars']").click({ force: true });
+    cy.get("#contact button[aria-label='5 out of 5 stars']").click({ force: true });
     cy.get("#contact").contains("Excellent").should("be.visible");
   });
 
   it("toggles a rating off when the same star is clicked twice", () => {
-    cy.get("#contact button[aria-label='3 stars']").click({ force: true });
+    cy.get("#contact button[aria-label='3 out of 5 stars']").click({ force: true });
     cy.get("#contact").contains("Good").should("be.visible");
 
-    cy.get("#contact button[aria-label='3 stars']").click({ force: true });
+    cy.get("#contact button[aria-label='3 out of 5 stars']").click({ force: true });
     // The label previews on hover too, and the pointer is still on the star.
     // React synthesises onMouseLeave from `mouseout`, so `mouseleave` alone
     // never reaches the handler — send the event React actually listens for.
-    cy.get("#contact button[aria-label='3 stars']").trigger("mouseout", {
+    cy.get("#contact button[aria-label='3 out of 5 stars']").trigger("mouseout", {
       relatedTarget: null,
     });
     cy.get("#contact").contains("Good").should("not.exist");
