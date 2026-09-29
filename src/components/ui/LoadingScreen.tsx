@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
+import { motion } from "framer-motion"
 import type { Locale } from "@/i18config"
 
 const MIN_VISIBLE = 2000
@@ -17,7 +17,9 @@ interface LoadingScreenProps {
 
 export default function LoadingScreen({ locale }: LoadingScreenProps) {
   const [show, setShow] = useState(false)
+  const [fading, setFading] = useState(false)
   const [textLocale, setTextLocale] = useState<Locale>(locale)
+  const hasStartedRef = useRef(false)
 
   const text =
     textLocale === "fa"
@@ -32,19 +34,27 @@ export default function LoadingScreen({ locale }: LoadingScreenProps) {
       const next = (e as CustomEvent<IntroPlayDetail>)?.detail?.locale
       if (next) setTextLocale(next)
       setShow(true)
+      setFading(false)
       clearTimeout(hideTimer)
       clearTimeout(doneTimer)
-      hideTimer = setTimeout(() => setShow(false), MIN_VISIBLE)
+      hideTimer = setTimeout(() => setFading(true), MIN_VISIBLE)
       doneTimer = setTimeout(
-        () => window.dispatchEvent(new Event("intro:done")),
+        () => {
+          setShow(false)
+          window.dispatchEvent(new Event("intro:done"))
+        },
         MIN_VISIBLE + FADE_OUT,
       )
     }
 
     let shouldPlay = false
     try {
-      shouldPlay = sessionStorage.getItem("intro-shown") !== "1"
+      const alreadyShown = sessionStorage.getItem("intro-shown") === "1"
+      // React Strict Mode re-runs effects during development. Keep the first
+      // intro alive across that probe, while still skipping it on real visits.
+      shouldPlay = !alreadyShown || hasStartedRef.current
       if (shouldPlay) sessionStorage.setItem("intro-shown", "1")
+      hasStartedRef.current = hasStartedRef.current || shouldPlay
     } catch {
       // Private modes can throw on sessionStorage; just skip the intro.
     }
@@ -54,6 +64,8 @@ export default function LoadingScreen({ locale }: LoadingScreenProps) {
     } else {
       // The inline script may have covered the page on a guess this effect can
       // now correct. Leaving the cover up would strand the reader.
+      setShow(false)
+      setFading(false)
       document.documentElement.classList.remove("intro-pending")
     }
 
@@ -86,54 +98,51 @@ export default function LoadingScreen({ locale }: LoadingScreenProps) {
   }, [show])
 
   return (
-    <AnimatePresence>
-      {show && (
+    show && (
+      <motion.div
+        id="intro-screen"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: fading ? 0 : 1 }}
+        transition={{ duration: FADE_OUT / 1000, ease: "easeInOut" }}
+        className="fixed inset-0 z-[9999] flex items-center justify-center bg-background"
+        role="status"
+        aria-live="polite"
+      >
         <motion.div
-          id="intro-screen"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: FADE_OUT / 1000, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-background"
-          role="status"
-          aria-live="polite"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="flex flex-col items-center gap-8"
         >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-col items-center gap-8"
-          >
-            <div className="relative">
-              <motion.div
-                className="size-10 rounded-[10px] bg-primary/80 shadow-md"
-                animate={{ rotate: 360, borderRadius: ["20px", "50%", "10px"] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              />
+          <div className="relative">
+            <motion.div
+              className="size-10 rounded-[10px] bg-primary/80 shadow-md"
+              animate={{ rotate: 360, borderRadius: ["20px", "50%", "10px"] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </div>
+          <div className="flex items-center justify-center gap-2">
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-[0.75rem] text-muted-foreground/75 font-medium tracking-widest uppercase"
+            >
+              {text}
+            </motion.p>
+            <div className="flex gap-1.5 mt-0.5">
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={i}
+                  className="size-1 rounded-full bg-primary/75"
+                  animate={{ opacity: [0.2, 1, 0.3] }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
+                />
+              ))}
             </div>
-            <div className="flex items-center justify-center gap-2">
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-[0.75rem] text-muted-foreground/75 font-medium tracking-widest uppercase"
-              >
-                {text}
-              </motion.p>
-              <div className="flex gap-1.5 mt-0.5">
-                {[0, 1, 2].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="size-1 rounded-full bg-primary/75"
-                    animate={{ opacity: [0.2, 1, 0.3] }}
-                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
-                  />
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
-      )}
-    </AnimatePresence>
+      </motion.div>
+    )
   )
 }
