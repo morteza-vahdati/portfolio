@@ -33,24 +33,23 @@ interface FormErrors {
 
 function FieldError({ message }: { message?: string }) {
   return (
-    <div className="min-h-[1.125rem]" aria-live="polite">
-      <AnimatePresence initial={false}>
-        {message && (
-          <motion.p
-            key={message}
-            initial={{ opacity: 0, y: -2 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -2 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            role="alert"
-            className="text-[0.7rem] leading-[1.125rem] text-red-500 flex items-center gap-1"
-          >
-            <i className="fa-solid fa-circle-exclamation text-[8px]" />
-            {message}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p
+          key={message}
+          initial={{ opacity: 0, height: 0, y: -2 }}
+          animate={{ opacity: 1, height: "auto", y: 0 }}
+          exit={{ opacity: 0, height: 0, y: -2 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          role="alert"
+          aria-live="polite"
+          className="overflow-hidden text-[0.7rem] leading-[1.125rem] text-red-500 flex items-center gap-1"
+        >
+          <i className="fa-solid fa-circle-exclamation text-[8px]" />
+          {message}
+        </motion.p>
+      )}
+    </AnimatePresence>
   )
 }
 
@@ -87,7 +86,6 @@ export default function Contact({ locale }: ContactProps) {
   const [toast, setToast] = useState<ToastData | null>(null)
   const formLoadedAt = useRef(Date.now())
   const honeypotRef = useRef<HTMLInputElement>(null)
-  const formRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     formLoadedAt.current = Date.now()
@@ -256,8 +254,12 @@ export default function Contact({ locale }: ContactProps) {
         </ScrollReveal>
 
         <ScrollReveal direction="right">
-          <GlassCard className={`p-7 ${isLoading ? "opacity-70 pointer-events-none" : ""} transition-all duration-500`}>
-            <motion.div ref={formRef} className="min-h-[380px]">
+          <GlassCard
+            layout="size"
+            transition={{ layout: { duration: 0.22, ease: "easeOut" } }}
+            className={`p-5 sm:p-7 ${isLoading ? "opacity-70 pointer-events-none" : ""} transition-opacity duration-300`}
+          >
+            <motion.div className="min-h-[380px]">
               <AnimatePresence mode="wait">
                 {status === "success" ? (
                   <motion.div
@@ -281,13 +283,13 @@ export default function Contact({ locale }: ContactProps) {
                 ) : (
                   <motion.div
                     key="form"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0, transition: { duration: 0.2 } }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="flex flex-col gap-4"
+                    className="flex flex-col gap-3 sm:gap-4"
                   >
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <label
                       className={`block text-xs font-semibold ${errors.name ? "!text-red-500" : "text-secondary"}`}
                     >
@@ -306,7 +308,7 @@ export default function Contact({ locale }: ContactProps) {
                     <FieldError message={errors.name} />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <label
                       className={`block text-xs font-semibold ${errors.email ? "!text-red-500" : "text-secondary"}`}
                     >
@@ -325,7 +327,7 @@ export default function Contact({ locale }: ContactProps) {
                     <FieldError message={errors.email} />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <label
                       className={`block text-xs font-semibold ${errors.message ? "!text-red-500" : "text-secondary"}`}
                     >
@@ -343,7 +345,7 @@ export default function Contact({ locale }: ContactProps) {
                     <FieldError message={errors.message} />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <Rating
                       value={form.rating}
                       onChange={(v) => handleChange("rating", v)}
