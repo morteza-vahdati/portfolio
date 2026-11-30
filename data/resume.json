@@ -6,17 +6,13 @@
     },
     "role": {
       "en": "Web Developer",
-      "fa": "برنامه‌نویس وب"
+      "fa": "توسعه‌دهنده وب"
     },
     "email": "mvahdati1382@gmail.com",
     "phone": "09367635074",
     "location": {
       "en": "Iran, Tehran",
       "fa": "ایران، تهران"
-    },
-    "address": {
-      "en": "Shahrak-e-Valiasr, Tehran",
-      "fa": "شهرک ولیعصر، تهران"
     },
     "age": 23,
     "gender": {
@@ -34,69 +30,95 @@
     "available": true,
     "languages": [
       {
-        "name": { "en": "Persian", "fa": "فارسی" },
-        "level": { "en": "Native", "fa": "زبان مادری" }
+        "name": {
+          "en": "Persian",
+          "fa": "فارسی"
+        },
+        "level": {
+          "en": "Native",
+          "fa": "زبان مادری"
+        }
       },
       {
-        "name": { "en": "English", "fa": "انگلیسی" },
-        "level": { "en": "Intermediate", "fa": "متوسط" }
+        "name": {
+          "en": "English",
+          "fa": "انگلیسی"
+        },
+        "level": {
+          "en": "Intermediate",
+          "fa": "متوسط"
+        }
       }
     ],
     "stats": {
-      "years": { "number": "3+", "label": { "en": "Years", "fa": "سال" } },
+      "years": {
+        "number": "3.5",
+        "label": {
+          "en": "Years of experience",
+          "fa": "سال سابقه کاری"
+        }
+      },
       "projects": {
         "number": "10+",
-        "label": { "en": "Projects", "fa": "پروژه" }
+        "label": {
+          "en": "Projects",
+          "fa": "پروژه"
+        }
       },
       "clients": {
         "number": "5+",
-        "label": { "en": "Clients", "fa": "کارفرما" }
+        "label": {
+          "en": "Clients",
+          "fa": "کارفرما"
+        }
       }
     },
     "typewriter": {
       "en": [
         "React and Next.js dashboards",
-        "responsive web interfaces",
-        "TypeScript applications",
-        "clear user flows",
-        "performance-focused UI",
-        "full-stack web systems",
-        "bilingual RTL experiences"
+        "Responsive web interfaces",
+        "TypeScript web applications",
+        "Enterprise workflow systems",
+        "Reusable UI components",
+        "Bilingual web experiences"
       ],
       "fa": [
         "داشبوردهای React و Next.js",
         "رابط‌های وب ریسپانسیو",
-        "برنامه‌های TypeScript",
-        "جریان‌های کاربری روشن",
-        "رابط کاربری با تمرکز بر عملکرد",
-        "سامانه‌های وب فول‌استک",
-        "تجربه‌های دو زبانه و راست‌به‌چپ"
+        "برنامه‌های وب با TypeScript",
+        "سامانه‌های مبتنی بر گردش‌کار",
+        "کامپوننت‌های قابل‌استفاده مجدد",
+        "تجربه‌های وب دوزبانه"
       ]
     },
     "about": {
-      "en": "Web developer focused on turning complex requirements into clear, responsive web experiences with React, Next.js, and TypeScript. My work spans dashboard interfaces, performance tuning, debugging, and team projects where development and analysis need to move together. I am open to a new opportunity where I can keep learning, contribute thoughtfully, and help turn good ideas into usable products.",
-      "fa": "توسعه‌دهنده وب با تمرکز بر تبدیل نیازمندی‌های پیچیده به تجربه‌های وبِ روشن و ریسپانسیو با React، Next.js و TypeScript. تجربه من شامل طراحی رابط‌های داشبورد، بهینه‌سازی عملکرد، رفع اشکال و همکاری در پروژه‌های تیمی است؛ جایی که تیم‌های توسعه و تحلیل باید هم‌زمان پیش بروند. برای فرصت جدیدی آماده‌ام که در آن یاد بگیرم، مسئولانه مشارکت کنم و به تبدیل ایده‌های خوب به محصولات قابل‌استفاده کمک کنم."
+      "en": "Web Developer with experience building dashboards and enterprise systems using React, Next.js, and TypeScript. I have contributed to requirements review, UI improvement proposals, responsive interface implementation, foundational component development, and debugging. I also keep up with new tools and approaches while delivering projects.",
+      "fa": "توسعه‌دهنده وب با تجربه کار روی داشبوردها و سامانه‌های سازمانی با React، Next.js و TypeScript. در پروژه‌ها، از بررسی نیازمندی‌ها و ارائه پیشنهادهای رابط کاربری تا پیاده‌سازی رابط‌های ریسپانسیو، ساخت کامپوننت‌های پایه و عیب‌یابی مشارکت داشته‌ام. هم‌زمان با پیش‌برد پروژه‌ها، ابزارها و روش‌های تازه را نیز دنبال می‌کنم."
     },
     "photo": "/images/avatar.jpg",
     "resumePdf": {
-      "en": "/pdf/morteza-vahdati-en.pdf",
-      "fa": "/pdf/morteza-vahdati-fa.pdf"
+      "en": {
+        "light": "/pdf/morteza-vahdati-en.pdf",
+        "dark": "/pdf/morteza-vahdati-en-dark.pdf"
+      },
+      "fa": {
+        "light": "/pdf/morteza-vahdati-fa.pdf",
+        "dark": "/pdf/morteza-vahdati-fa-dark.pdf"
+      }
     }
   },
-
   "social": {
     "github": "https://github.com/morteza-vahdati",
     "linkedin": "https://linkedin.com/in/mvahdati",
     "email": "mvahdati1382@gmail.com",
     "phone": "09367635074"
   },
-
   "experience": [
     {
       "id": 1,
       "title": {
         "en": "Web Developer",
-        "fa": "برنامه‌نویس وب"
+        "fa": "توسعه‌دهنده وب"
       },
       "company": {
         "en": "Dade Pardazan Bonyan Ava",
@@ -115,21 +137,27 @@
         "fa": "مرداد ۱۴۰۲ – اکنون"
       },
       "duration": {
-        "en": "2 yrs 11 mos",
-        "fa": "۲ سال و ۱۱ ماه"
+        "en": "3 yrs 3 mos",
+        "fa": "۳ سال و ۳ ماه"
       },
       "descriptions": {
         "en": [
-          "Design and develop web-based dashboard interfaces with React and Next.js",
-          "Build responsive, interactive interfaces for web-based workflows",
-          "Investigate performance issues and debug implementation details",
-          "Collaborate with development and analysis teams across analysis, development, and deployment"
+          "Contribute to enterprise systems built with React and Next.js, from requirements review and UI proposals to responsive dashboards, reusable base components, and debugging.",
+          "Petroleum Derivatives System (about 1.5 years): developed responsive interfaces with Next.js and TypeScript for a system integrated with workflow, form builder, SSO, maps, and calendar services. The system has been piloted in three provinces; nationwide rollout preparation is underway.",
+          "Workflow Service: take primary responsibility for product shaping, website design, and front-end development, and assist with selected back-end tasks using NestJS and SQL.",
+          "Referral Letter System: contribute to handover and business requirements review for redevelopment.",
+          "Haft Program System: designed and implemented foundational components, contributed to page development, and helped stabilize the release; ongoing development and support continue.",
+          "Khatam Festival and Product & Service Quality Control systems: contributed to front-end development and support; the latter serves Standards Organization experts at provincial and national levels.",
+          "Collaborate with development, analysis, support, and DevOps teams; participate in technical and business meetings and documentation; use FigJam, Git, Jira, and Trello for diagrams, version control, and coordination."
         ],
         "fa": [
-          "طراحی و پیاده‌سازی رابط‌های داشبورد تحت وب با React و Next.js",
-          "ساخت رابط‌های کاربری ریسپانسیو و تعاملی برای جریان‌های کاری وب",
-          "بررسی مسائل عملکردی و رفع اشکال جزئیات پیاده‌سازی",
-          "همکاری با تیم‌های توسعه و تحلیل در فرایند تحلیل، توسعه و استقرار"
+          "در توسعه سامانه‌های سازمانی با React و Next.js، از بررسی نیازمندی‌ها و پیشنهادهای رابط کاربری تا پیاده‌سازی داشبوردهای ریسپانسیو، کامپوننت‌های پایه و عیب‌یابی مشارکت دارم.",
+          "سامانه مشتقات نفتی (حدود یک‌سال‌ونیم): رابط‌های ریسپانسیو را با Next.js و TypeScript برای سامانه‌ای مرتبط با سرویس‌های گردش‌کار، فرم‌ساز، ورود یکپارچه، نقشه و تقویم توسعه دادم. سامانه در سه استان پایلوت شده و آماده‌سازی برای استقرار کشوری آن در جریان است.",
+          "سرویس Workflow: مسئولیت اصلی شکل‌دهی محصول، طراحی وب‌سایت و توسعه فرانت‌اند را بر عهده دارم و در برخی وظایف بک‌اند با NestJS و SQL همکاری می‌کنم.",
+          "سامانه معرفی‌نامه: در تحویل‌گیری و بررسی نیازمندی‌های کسب‌وکار برای بازنویسی سامانه مشارکت دارم.",
+          "سامانه برنامه هفت: کامپوننت‌های پایه را طراحی و پیاده‌سازی کردم، در توسعه صفحات و پایدارسازی نسخه همکاری داشتم و توسعه و پشتیبانی آن ادامه دارد.",
+          "جشنواره خاتم و سامانه کنترل کیفیت کالا و خدمات: در توسعه و پشتیبانی فرانت‌اند مشارکت داشتم؛ سامانه کنترل کیفیت در سطح استان و کشور در اختیار کارشناسان سازمان استاندارد است.",
+          "با تیم‌های توسعه، تحلیل، پشتیبانی و DevOps همکاری می‌کنم؛ در جلسات فنی و کسب‌وکار و مستندسازی مشارکت دارم و برای ترسیم، نسخه‌گذاری و هماهنگی از FigJam، Git، Jira و Trello استفاده می‌کنم."
         ]
       }
     },
@@ -152,61 +180,79 @@
         "fa": "نیروی ساعتی"
       },
       "period": {
-        "en": "Apr 2023 – Jul 2023",
-        "fa": "فروردین ۱۴۰۲ – تیر ۱۴۰۲"
+        "en": "Mar–Jul 2023",
+        "fa": "فروردین تا پایان تیر ۱۴۰۲"
       },
       "duration": {
-        "en": "3 mos",
-        "fa": "۳ ماه"
+        "en": "4 months",
+        "fa": "۴ ماه"
       },
       "descriptions": {
         "en": [
-          "Designed and developed responsive web interfaces",
-          "Contributed to team-based web projects",
-          "Analyzed technical issues and helped move fixes into implementation"
+          "Contributed to the front-end of an integrated document management system for defining projects and managing documents and their version history.",
+          "Documents were uploaded to the system and routed to specialist roles for review and approval during handover, development, and support workflows.",
+          "Worked with React, Material UI and Axios."
         ],
         "fa": [
-          "طراحی و توسعه رابط‌های وب ریسپانسیو",
-          "مشارکت در توسعه پروژه‌های وب تیمی",
-          "تحلیل مسائل فنی و همراهی در پیاده‌سازی راه‌حل‌ها"
+          "در توسعه فرانت‌اند سامانه جامع مدیریت اسناد مشارکت داشتم؛ بستری برای تعریف پروژه‌ها و مدیریت اسناد و تاریخچه نسخه‌های آن‌ها.",
+          "اسناد در سامانه بارگذاری می‌شدند و در فرایندهای تحویل‌گیری، توسعه و پشتیبانی برای بررسی و تأیید به نقش‌های تخصصی ارجاع داده می‌شدند.",
+          "در توسعه رابط سامانه با React، Material UI و Axios کار کردم."
         ]
       }
     }
   ],
-
   "education": [
     {
-      "id": 1,
+      "id": 3,
       "degree": {
-        "en": "B.Sc. Computer Engineering - Software",
-        "fa": "کارشناسی مهندسی کامپیوتر - نرم‌افزار"
+        "en": "M.Sc. in Computer Systems Architecture",
+        "fa": "کارشناسی ارشد معماری سیستم‌های کامپیوتری"
       },
       "school": {
         "en": "Islamic Azad University",
         "fa": "دانشگاه آزاد اسلامی"
       },
       "period": {
-        "en": "2023 – Present",
-        "fa": "۱۴۰۲ – اکنون"
+        "en": "",
+        "fa": ""
       },
       "status": {
-        "en": "Studying",
+        "en": "In progress",
         "fa": "در حال تحصیل"
+      }
+    },
+    {
+      "id": 1,
+      "degree": {
+        "en": "B.Sc. in Software Engineering",
+        "fa": "کارشناسی مهندسی نرم‌افزار"
+      },
+      "school": {
+        "en": "Islamic Azad University",
+        "fa": "دانشگاه آزاد اسلامی"
+      },
+      "period": {
+        "en": "2023–2026",
+        "fa": "۱۴۰۲ تا ۱۴۰۵"
+      },
+      "status": {
+        "en": "Completed",
+        "fa": "فارغ‌التحصیل"
       }
     },
     {
       "id": 2,
       "degree": {
-        "en": "A.Sc. Computer Engineering - Software",
-        "fa": "کاردانی مهندسی کامپیوتر - نرم‌افزار"
+        "en": "Associate Degree in Computer Engineering, Software",
+        "fa": "کاردانی مهندسی کامپیوتر، نرم‌افزار"
       },
       "school": {
         "en": "Islamic Azad University",
         "fa": "دانشگاه آزاد اسلامی"
       },
       "period": {
-        "en": "2021 – 2023",
-        "fa": "۱۴۰۰ – ۱۴۰۲"
+        "en": "2021–2023",
+        "fa": "۱۴۰۰ تا ۱۴۰۲"
       },
       "status": {
         "en": "Completed",
@@ -214,7 +260,6 @@
       }
     }
   ],
-
   "courses": [
     {
       "id": 1,
@@ -230,7 +275,7 @@
         "en": "3 months",
         "fa": "۳ ماه"
       },
-      "year": "2025"
+      "year": "2026"
     },
     {
       "id": 2,
@@ -246,125 +291,183 @@
         "en": "3 months",
         "fa": "۳ ماه"
       },
-      "year": "2022"
+      "year": "2023"
     }
   ],
-
   "skills": {
     "categories": [
       {
-        "name": { "en": "Web Development", "fa": "توسعه وب" },
+        "name": {
+          "en": "Software Skills",
+          "fa": "مهارت‌های نرم‌افزاری"
+        },
         "items": [
           {
             "name": "React",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 90
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 95
           },
           {
             "name": "Next.js",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 85
-          },
-          {
-            "name": "TypeScript",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 85
-          },
-          {
-            "name": "JavaScript",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
             "percentage": 90
           },
           {
-            "name": "CSS / Tailwind",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 85
-          }
-        ]
-      },
-      {
-        "name": { "en": "Backend & Tools", "fa": "بک‌اند و ابزارها" },
-        "items": [
+            "name": "TypeScript",
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 100
+          },
+          {
+            "name": "JavaScript",
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 100
+          },
+          {
+            "name": "HTML & CSS",
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 100
+          },
           {
             "name": "REST API",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 80
-          },
-          {
-            "name": "NestJS",
-            "level": { "en": "Intermediate", "fa": "متوسط" },
-            "percentage": 65
-          },
-          {
-            "name": "Prisma",
-            "level": { "en": "Intermediate", "fa": "متوسط" },
-            "percentage": 70
-          },
-          {
-            "name": "NextAuth",
-            "level": { "en": "Intermediate", "fa": "متوسط" },
-            "percentage": 70
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 88
           },
           {
             "name": "Git",
-            "level": { "en": "Advanced", "fa": "پیشرفته" },
-            "percentage": 80
+            "level": {
+              "en": "Advanced",
+              "fa": "پیشرفته"
+            },
+            "percentage": 92
           }
         ]
       }
     ],
     "other": [
-      "Ant Design",
-      "shadcn/ui",
-      "Material UI",
-      "Zod",
-      "Zustand",
-      "Figma",
-      "FigJam",
-      "Trello"
+      {
+        "en": "NestJS",
+        "fa": "NestJS"
+      },
+      {
+        "en": "SQL",
+        "fa": "SQL"
+      },
+      {
+        "en": "Prisma",
+        "fa": "Prisma"
+      },
+      {
+        "en": "NextAuth",
+        "fa": "NextAuth"
+      },
+      {
+        "en": "Zustand (State Management)",
+        "fa": "Zustand (State Management)"
+      },
+      {
+        "en": "Zod (Validation)",
+        "fa": "Zod (Validation)"
+      },
+      {
+        "en": "shadcn/ui",
+        "fa": "shadcn/ui"
+      },
+      {
+        "en": "Ant Design",
+        "fa": "Ant Design"
+      },
+      {
+        "en": "Material UI",
+        "fa": "Material UI"
+      },
+      {
+        "en": "Tailwind CSS",
+        "fa": "Tailwind CSS"
+      },
+      {
+        "en": "TanStack",
+        "fa": "TanStack"
+      },
+      {
+        "en": "Axios",
+        "fa": "Axios"
+      },
+      {
+        "en": "FigJam",
+        "fa": "FigJam"
+      },
+      {
+        "en": "Trello",
+        "fa": "Trello"
+      }
     ]
   },
-
   "projects": [
     {
       "id": 1,
       "slug": "academist",
       "name": {
-        "en": "Custom Management System",
-        "fa": "سامانه اختصاصی"
+        "en": "Academist",
+        "fa": "آکادمیست"
       },
       "role": {
-        "en": "Full-stack Developer",
-        "fa": "توسعه‌دهنده فول‌استک"
+        "en": "Web Developer | Practical Back-End Experience",
+        "fa": "توسعه‌دهنده وب | تجربه عملی بک‌اند"
       },
       "description": {
-        "en": "A team-built custom system for user registration, resume pages, articles, educational content, and communication features. Developed with Next.js and NestJS, with publication still in progress.",
-        "fa": "سامانه‌ای سفارشی و تیمی برای ثبت‌نام کاربران، صفحه‌های رزومه، مقالات، محتوای آموزشی و امکانات ارتباطی. این پروژه با Next.js و NestJS توسعه داده شده و انتشار آن همچنان در دست توسعه است."
+        "en": "A three-person team project developed for a university professor. Academist includes user registration, résumé pages, articles, educational content, and communication features. I focused on the Next.js and TypeScript front end and gained practical experience with NestJS and data modeling using Prisma and PostgreSQL.",
+        "fa": "پروژه‌ای سه‌نفره برای یک استاد دانشگاه؛ آکادمیست شامل ثبت‌نام کاربران، صفحه‌های رزومه، مقاله‌ها، محتوای آموزشی و امکانات ارتباطی است. تمرکز من بر فرانت‌اند با Next.js و TypeScript بود و در کنار آن با NestJS و مدل‌سازی داده با Prisma و PostgreSQL تجربه عملی به دست آوردم."
       },
       "details": {
         "en": [
-          "Built the full-stack solution with a Next.js frontend and NestJS backend",
-          "Implemented user authentication and role-based access control",
-          "Modeled application data with Prisma ORM and PostgreSQL",
-          "Built responsive UI with Tailwind CSS and a glassmorphism visual style",
-          "Used TypeScript and ESLint to support code quality"
+          "Contributed to the design and development as part of a three-person team.",
+          "Built front-end pages with Next.js and TypeScript.",
+          "Gained practical exposure to NestJS and database structure with Prisma and PostgreSQL.",
+          "Worked on a system covering registration, résumé pages, articles, learning content, and communication features."
         ],
         "fa": [
-          "پیاده‌سازی راهکار فول‌استک با فرانت‌اند Next.js و بک‌اند NestJS",
-          "پیاده‌سازی احراز هویت کاربران و کنترل دسترسی نقش‌محور",
-          "مدل‌سازی داده‌های سامانه با Prisma ORM و PostgreSQL",
-          "ساخت رابط کاربری ریسپانسیو با Tailwind CSS و سبک بصری شیشه‌ای",
-          "استفاده از TypeScript و ESLint برای پشتیبانی از کیفیت کد"
+          "در طراحی و توسعه پروژه در قالب یک تیم سه‌نفره مشارکت داشتم.",
+          "صفحه‌های فرانت‌اند را با Next.js و TypeScript توسعه دادم.",
+          "با NestJS و ساختار پایگاه داده با Prisma و PostgreSQL تجربه عملی کسب کردم.",
+          "سامانه بخش‌های ثبت‌نام، صفحه‌های رزومه، مقاله‌ها، محتوای آموزشی و امکانات ارتباطی را پوشش می‌دهد."
         ]
       },
-      "tags": ["Next.js", "NestJS", "TypeScript", "Prisma", "Tailwind"],
+      "tags": [
+        "Next.js",
+        "NestJS",
+        "TypeScript",
+        "TanStack",
+        "Tailwind"
+      ],
       "links": {
         "code": "",
         "live": ""
       },
       "year": "2025",
       "featured": true,
-      "images": ["/images/projects/academist/_cover.png", "/images/projects/academist/dashboard.png", "/images/projects/academist/faq.png"]
+      "images": [
+        "/images/projects/academist/_cover.png",
+        "/images/projects/academist/dashboard.png",
+        "/images/projects/academist/faq.png"
+      ]
     },
     {
       "id": 2,
@@ -374,35 +477,44 @@
         "fa": "مادلیران"
       },
       "role": {
-        "en": "Web Developer",
-        "fa": "توسعه‌دهنده وب"
+        "en": "Web Developer | Hourly, Remote",
+        "fa": "توسعه‌دهنده وب | همکاری ساعتی و دورکار"
       },
       "description": {
-        "en": "Participated in Madeliran from its initial version onward, contributing remotely to React and TypeScript web features for a health-focused social platform. Trello and online meetings supported cross-team coordination, planning, and shared progress.",
-        "fa": "از نسخه اولیه مادلیران به بعد در این پروژه مشارکت داشتم و به‌صورت ریموت در توسعه قابلیت‌های وب با React و TypeScript برای یک پلتفرم اجتماعی سلامت‌محور همکاری کردم. هماهنگی بین تیم‌ها، برنامه‌ریزی و پیگیری پیشرفت با Trello و جلسه‌های آنلاین انجام می‌شد."
+        "en": "Contributed hourly and remotely to front-end features for the initial version of Madeliran, a health-focused social platform, using React and TypeScript.",
+        "fa": "به‌صورت ساعتی و دورکار در توسعه قابلیت‌های فرانت‌اند نسخه اولیه مادلیران، یک پلتفرم اجتماعی سلامت‌محور، با React و TypeScript مشارکت داشتم."
       },
       "details": {
         "en": [
-          "Participated in Madeliran from its initial version onward",
-          "Contributed to React and TypeScript web features for a health-focused social platform",
-          "Collaborated remotely across teams using Trello and online meetings",
-          "Supported shared planning, coordination, and project progress"
+          "Contributed to front-end features in the platform’s initial version.",
+          "Used React and TypeScript in a health-focused social product.",
+          "Worked remotely on an hourly basis."
         ],
         "fa": [
-          "مشارکت در مادلیران از نسخه اولیه به بعد",
-          "همکاری در توسعه قابلیت‌های وب با React و TypeScript برای یک پلتفرم اجتماعی سلامت‌محور",
-          "همکاری ریموت با تیم‌های مختلف با استفاده از Trello و جلسه‌های آنلاین",
-          "مشارکت در برنامه‌ریزی مشترک، هماهنگی و پیگیری پیشرفت پروژه"
+          "در توسعه قابلیت‌های فرانت‌اند نسخه اولیه پلتفرم مشارکت داشتم.",
+          "در توسعه از React و TypeScript استفاده کردم.",
+          "به‌صورت ساعتی و دورکار همکاری کردم."
         ]
       },
-      "tags": ["React", "TypeScript", "Trello", "Team Collaboration"],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Trello",
+        "Team Collaboration"
+      ],
       "links": {
         "code": "",
         "live": "https://madeliran.ir/"
       },
       "year": "2024",
       "featured": true,
-      "images": ["/images/projects/madeliran/_cover.png", "/images/projects/madeliran/about.png", "/images/projects/madeliran/bazar.png", "/images/projects/madeliran/home.png", "/images/projects/madeliran/media.png"]
+      "images": [
+        "/images/projects/madeliran/_cover.png",
+        "/images/projects/madeliran/about.png",
+        "/images/projects/madeliran/bazar.png",
+        "/images/projects/madeliran/home.png",
+        "/images/projects/madeliran/media.png"
+      ]
     },
     {
       "id": 3,
@@ -416,40 +528,50 @@
         "fa": "توسعه‌دهنده وب"
       },
       "description": {
-        "en": "A bilingual resume website that brings together English and Persian RTL layouts, responsive UI, themes, and a focused contact experience with Next.js, React, TypeScript, and Tailwind CSS.",
-        "fa": "وب‌سایت رزومه‌ای دو زبانه که چیدمان انگلیسی و فارسی راست‌به‌چپ، رابط کاربری ریسپانسیو، تم‌ها و تجربه تماس متمرکز را با Next.js، React، TypeScript و Tailwind CSS کنار هم قرار می‌دهد."
+        "en": "Designed and developed a bilingual personal résumé and portfolio with Next.js, React, and TypeScript. It supports Persian and English, RTL layouts, data-driven content, light and dark themes, and responsive design. The contact form includes validation, rate limiting, and SMTP email delivery.",
+        "fa": "وب‌سایت رزومه و پورتفولیوی شخصی را با Next.js، React و TypeScript طراحی و توسعه دادم؛ با پشتیبانی از فارسی و انگلیسی، چیدمان راست‌به‌چپ، محتوای داده‌محور، تم روشن و تاریک و طراحی واکنش‌گرا. فرم تماس نیز اعتبارسنجی، محدودسازی درخواست‌ها و ارسال ایمیل از طریق SMTP را دارد."
       },
       "details": {
         "en": [
-          "Built a bilingual single-page resume with the Next.js App Router",
-          "Implemented locale-aware routing with English and Persian RTL layouts",
-          "Added light and dark themes, responsive UI, SEO metadata, and a protected contact form"
+          "Built the site with Next.js, React, and TypeScript.",
+          "Implemented Persian and English experiences, including RTL layout and responsive design.",
+          "Added light and dark themes and data-driven content.",
+          "Implemented a validated, rate-limited contact form with SMTP email delivery."
         ],
         "fa": [
-          "ساخت رزومه تک‌صفحه‌ای دو زبانه با App Router در Next.js",
-          "پیاده‌سازی مسیریابی محلی با چیدمان انگلیسی و فارسی راست‌به‌چپ",
-          "افزودن تم روشن و تاریک، رابط کاربری ریسپانسیو، متادیتای سئو و فرم تماس محافظت‌شده"
+          "وب‌سایت را با Next.js، React و TypeScript توسعه دادم.",
+          "تجربه فارسی و انگلیسی، چیدمان RTL و طراحی واکنش‌گرا را پیاده‌سازی کردم.",
+          "تم روشن و تاریک و محتوای داده‌محور را افزودم.",
+          "فرم تماس را با اعتبارسنجی، محدودسازی درخواست‌ها و ارسال ایمیل SMTP پیاده‌سازی کردم."
         ]
       },
-      "tags": ["Next.js", "React", "TypeScript", "Tailwind"],
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind"
+      ],
       "links": {
         "code": "https://github.com/morteza-vahdati/portfolio",
         "live": "http://morteza-vahdati.vercel.app"
       },
       "year": "2023",
       "featured": false,
-      "images": ["/images/projects/resume/_cover.png", "/images/projects/resume/hero.png","/images/projects/resume/contact.png"]
+      "images": [
+        "/images/projects/resume/_cover.png",
+        "/images/projects/resume/hero.png",
+        "/images/projects/resume/contact.png"
+      ]
     }
   ],
-
   "seo": {
     "title": {
       "en": "Morteza Vahdati | Web Developer",
       "fa": "مرتضی وحدتی | توسعه‌دهنده وب"
     },
     "description": {
-      "en": "Web developer in Tehran building React and Next.js interfaces, dashboards, and practical web systems with TypeScript and NestJS.",
-      "fa": "توسعه‌دهنده وب در تهران؛ سازنده رابط‌ها، داشبوردها و سامانه‌های کاربردی با React، Next.js، TypeScript و NestJS."
+      "en": "Web Developer in Tehran with experience in React, Next.js, TypeScript, dashboards, and enterprise systems.",
+      "fa": "توسعه‌دهنده وب در تهران با تجربه React، Next.js و TypeScript در ساخت داشبوردها و سامانه‌های سازمانی."
     },
     "keywords": {
       "en": "web developer, react, next.js, typescript, javascript, dashboards, frontend, full-stack, resume",

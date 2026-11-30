@@ -30,13 +30,12 @@ export function getPersonal(locale: Locale) {
     name: getLocalizedText(data.name, locale),
     role: getLocalizedText(data.role, locale),
     location: getLocalizedText(data.location, locale),
-    address: getLocalizedText(data.address, locale),
     gender: getLocalizedText(data.gender, locale),
     maritalStatus: getLocalizedText(data.maritalStatus, locale),
     militaryService: getLocalizedText(data.militaryService, locale),
     about: getLocalizedText(data.about, locale),
     typewriter: data.typewriter[locale] || data.typewriter.en,
-    resumePdf: getLocalizedText(data.resumePdf, locale),
+    resumePdf: data.resumePdf[locale],
     languages: data.languages.map((l) => ({
       name: getLocalizedText(l.name, locale),
       level: getLocalizedText(l.level, locale),
@@ -100,7 +99,9 @@ export function getSkills(locale: Locale) {
         level: getLocalizedText(item.level, locale),
       })),
     })),
-    other: data.other,
+    other: data.other.map((item) =>
+      typeof item === "string" ? item : getLocalizedText(item, locale)
+    ),
   };
 }
 

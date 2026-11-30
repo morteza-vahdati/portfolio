@@ -18,7 +18,7 @@ export default function Skills({ locale }: SkillsProps) {
   const label = locale === "fa" ? "جعبه‌ابزار من" : "My toolkit"
   const title = locale === "fa" ? "مهارت‌ها" : "Skills"
   const sub = locale === "fa" ? "فناوری‌هایی که برای ساخت محصولات قابل‌استفاده به کار می‌برم" : "Technologies I use to build useful products"
-  const otherLabel = locale === "fa" ? "فناوری‌های مکمل" : "Supporting technologies"
+  const otherLabel = locale === "fa" ? "مهارت‌های تکمیلی" : "Complementary Skills"
 
   return (
     <section id="skills" className="px-4 sm:px-8 py-[clamp(3.5rem,8vw,6rem)] max-w-6xl mx-auto">
@@ -43,22 +43,21 @@ export default function Skills({ locale }: SkillsProps) {
             </GlassCard>
           </ScrollReveal>
         ))}
+        <ScrollReveal delay={0.1}>
+          <GlassCard className="p-7 h-full">
+            <h3 className="text-sm font-bold uppercase tracking-[1px] text-muted-foreground mb-6">
+              {otherLabel}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {skills.other.map((tech) => (
+                <Badge key={tech} variant="outline">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </GlassCard>
+        </ScrollReveal>
       </div>
-
-      <ScrollReveal>
-        <div className="mt-8">
-          <p className="text-[0.78rem] font-bold uppercase tracking-[1.5px] text-muted-foreground mb-4">
-            {otherLabel}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {skills.other.map((tech) => (
-              <Badge key={tech} variant="outline">
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
     </section>
   )
 }

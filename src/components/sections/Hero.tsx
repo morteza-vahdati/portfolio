@@ -8,6 +8,7 @@ import Typewriter from "@/components/ui/Typewriter"
 import LinkButton from "@/components/ui/LinkButton"
 import { smoothScrollToElement } from "@/lib/scroll"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
+import { useTheme } from "next-themes"
 
 interface HeroProps {
   locale: Locale
@@ -56,6 +57,8 @@ const blobShapes = [
 
 export default function Hero({ locale }: HeroProps) {
   const personal = getPersonal(locale)
+  const { resolvedTheme } = useTheme()
+  const resumePdf = personal.resumePdf[resolvedTheme === "dark" ? "dark" : "light"]
   const compactViewport = useMediaQuery("(max-width: 1023px)")
 
   const t = {
@@ -144,10 +147,19 @@ export default function Hero({ locale }: HeroProps) {
           <motion.p
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-4 text-[clamp(0.95rem,2vw,1.2rem)] text-muted-foreground"
+            transition={{ duration: 0.65, delay: 0.3 }}
+            className="mt-3 text-primary font-semibold text-base sm:text-lg"
           >
-            <span>{locale === "fa" ? "من می‌سازم " : "I build "}</span>
+            {personal.role}
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="mt-2 text-[clamp(0.95rem,2vw,1.2rem)] text-muted-foreground"
+          >
+            <span>{locale === "fa" ? "حوزه کاری من: " : "My work spans "}</span>
             <span className="text-foreground font-semibold">
               <Typewriter words={personal.typewriter} />
             </span>
@@ -157,13 +169,13 @@ export default function Hero({ locale }: HeroProps) {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
-            className={`flex gap-3 justify-center ${isRtl ? "lg:justify-end" : "lg:justify-start"} flex-wrap mt-8`}
+            className="flex gap-3 justify-center lg:justify-start flex-wrap mt-8"
           >
             <LinkButton href="#contact" variant="primary">
               <i className="fa-solid fa-paper-plane" />
               {t.cta}
             </LinkButton>
-            <LinkButton href={personal.resumePdf} download variant="outline">
+            <LinkButton href={resumePdf} download variant="outline">
               <i className="fa-solid fa-file-arrow-down" />
               {t.dl}
             </LinkButton>

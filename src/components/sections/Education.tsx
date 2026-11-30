@@ -32,7 +32,7 @@ export default function Education({ locale }: EducationProps) {
                 <div className="text-sm font-bold text-foreground mb-1">{edu.degree}</div>
                 <div className="text-primary text-xs font-semibold mb-1">{edu.school}</div>
                 <div className="text-muted-foreground text-xs">
-                  {edu.period} · {edu.status}
+                  {[edu.period, edu.status].filter(Boolean).join(" · ")}
                 </div>
               </div>
             </GlassCard>

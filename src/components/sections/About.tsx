@@ -7,6 +7,7 @@ import SectionHeader from "@/components/ui/SectionHeader"
 import LinkButton from "@/components/ui/LinkButton"
 import { getPersonal } from "@/lib/resume"
 import type { Locale } from "@/i18config"
+import { useTheme } from "next-themes"
 
 interface AboutProps {
   locale: Locale
@@ -14,6 +15,8 @@ interface AboutProps {
 
 export default function About({ locale }: AboutProps) {
   const personal = getPersonal(locale)
+  const { resolvedTheme } = useTheme()
+  const resumePdf = personal.resumePdf[resolvedTheme === "dark" ? "dark" : "light"]
   const initials = personal.name.split(" ").map((n: string) => n[0]).join("").slice(0, 2)
 
   const isRtl = locale === "fa"
@@ -95,7 +98,7 @@ export default function About({ locale }: AboutProps) {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <LinkButton href={personal.resumePdf} download variant="primary">
+            <LinkButton href={resumePdf} download variant="primary">
               <i className="fa-solid fa-file-pdf" />
               {locale === "fa" ? "دانلود رزومه" : "Download CV"}
             </LinkButton>
