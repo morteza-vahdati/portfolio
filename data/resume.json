@@ -375,8 +375,8 @@
         "fa": "Prisma"
       },
       {
-        "en": "NextAuth",
-        "fa": "NextAuth"
+        "en": "Authentication (OAuth)",
+        "fa": "Authentication (OAuth)"
       },
       {
         "en": "Zustand (State Management)",
