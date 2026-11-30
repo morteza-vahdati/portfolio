@@ -3,8 +3,9 @@ import { i18n, Locale } from '@/i18config'
 import { getSeo } from '@/lib/resume'
 import { siteConfig } from '@/lib/site-config'
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
-  const seo = getSeo(params.locale)
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await params
+  const seo = getSeo(locale)
   const baseUrl = siteConfig.url
 
   const languages = Object.fromEntries(
@@ -17,15 +18,15 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
     description: seo.description,
     keywords: seo.keywords,
     alternates: {
-      canonical: `${baseUrl}/${params.locale}`,
+      canonical: `${baseUrl}/${locale}`,
       languages: { ...languages, "x-default": `${baseUrl}/${i18n.defaultLocale}` },
     },
     openGraph: {
       title: seo.title,
       description: seo.description,
       type: "website",
-      url: `${baseUrl}/${params.locale}`,
-      locale: params.locale === "fa" ? "fa_IR" : "en_US",
+      url: `${baseUrl}/${locale}`,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
       siteName: seo.title,
     },
   }

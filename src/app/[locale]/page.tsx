@@ -13,7 +13,8 @@ import ScrollToHash from "@/components/ui/ScrollToHash"
 import { Locale } from "@/i18config"
 import JsonLd from "@/components/JsonLd"
 
-export default function Page({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function Page({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
   return (
     <>
       <JsonLd locale={locale} />

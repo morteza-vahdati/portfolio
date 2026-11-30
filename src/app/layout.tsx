@@ -14,9 +14,9 @@ export const viewport: Viewport = {
   themeColor: "#2563EB",
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-
-  const rawLocale = headers().get("x-locale") || cookies().get("locale")?.value || ""
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [requestHeaders, requestCookies] = await Promise.all([headers(), cookies()])
+  const rawLocale = requestHeaders.get("x-locale") || requestCookies.get("locale")?.value || ""
 
   const locale = rawLocale === "fa" ? "fa" : "en"
 

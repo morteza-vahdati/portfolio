@@ -3,9 +3,10 @@ import NetworkBackground from "@/components/ui/NetworkBackground"
 import AmbientBlobs from "@/components/ui/AmbientBlobs"
 import NotFoundContent from "@/components/layout/NotFoundContent"
 
-export default function NotFound() {
+export default async function NotFound() {
+  const [requestHeaders, requestCookies] = await Promise.all([headers(), cookies()])
   const rawLocale =
-    headers().get("x-locale") || cookies().get("locale")?.value || ""
+    requestHeaders.get("x-locale") || requestCookies.get("locale")?.value || ""
   const locale = rawLocale === "fa" ? "fa" : "en"
 
   return (
