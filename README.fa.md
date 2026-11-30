@@ -50,6 +50,8 @@
 
 ## اجرای محلی
 
+برای اجرای پروژه به Node.js نسخهٔ ۲۰ یا بالاتر نیاز دارید.
+
 ```bash
 npm install
 Copy-Item .env.example .env   # در PowerShell
@@ -61,6 +63,7 @@ npm run dev
 ```bash
 npm run lint           # بررسی ESLint
 npm run build          # بیلد production و بررسی typeها
+npm audit              # بررسی آسیب‌پذیری‌های شناخته‌شده‌ی وابستگی‌ها
 npm run cypress:run   # اجرای تست‌های E2E؛ به سرور فعال نیاز دارد
 npm run cypress:open  # اجرای تعاملی Cypress
 ```

@@ -50,6 +50,8 @@ This is a personal Next.js portfolio with English and Persian RTL layouts, local
 
 ## Run locally
 
+Use Node.js 20 or later.
+
 ```bash
 npm install
 cp .env.example .env
@@ -61,6 +63,7 @@ Open `http://localhost:3000`. The root route chooses `/en` or `/fa` from the sav
 ```bash
 npm run lint           # ESLint
 npm run build          # production build and type check
+npm audit              # check dependencies for known vulnerabilities
 npm run cypress:run   # headless E2E; requires a running server
 npm run cypress:open  # interactive E2E runner
 ```
