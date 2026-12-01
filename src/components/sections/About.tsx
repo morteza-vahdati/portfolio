@@ -40,28 +40,28 @@ export default function About({ locale }: AboutProps) {
             <div className="text-primary text-sm font-semibold mt-1 mb-6">
               {personal.role}
             </div>
-            <div className="flex justify-center gap-6 pt-6 border-t border-border">
-              <div className="text-center">
-                <div className="text-[1.8rem] font-black text-primary leading-none">
+            <div className="grid grid-cols-3 gap-2 pt-6 border-t border-border">
+              <div className="grid min-w-0 grid-rows-[auto_minmax(2.25rem,auto)] text-center">
+                <div className="whitespace-nowrap text-[clamp(1.4rem,7vw,1.8rem)] font-black text-primary leading-none">
                   {personal.stats.years.number}
                 </div>
-                <div className="text-[0.7rem] text-muted-foreground mt-0.5 font-medium">
+                <div className="mt-1 flex items-start justify-center px-0.5 text-[0.7rem] leading-tight text-muted-foreground font-medium">
                   {personal.stats.years.label}
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-[1.8rem] font-black text-primary leading-none">
+              <div className="grid min-w-0 grid-rows-[auto_minmax(2.25rem,auto)] text-center">
+                <div className="whitespace-nowrap text-[clamp(1.4rem,7vw,1.8rem)] font-black text-primary leading-none">
                   {personal.stats.projects.number}
                 </div>
-                <div className="text-[0.7rem] text-muted-foreground mt-0.5 font-medium">
+                <div className="mt-1 flex items-start justify-center px-0.5 text-[0.7rem] leading-tight text-muted-foreground font-medium">
                   {personal.stats.projects.label}
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-[1.8rem] font-black text-primary leading-none">
+              <div className="grid min-w-0 grid-rows-[auto_minmax(2.25rem,auto)] text-center">
+                <div className="whitespace-nowrap text-[clamp(1.4rem,7vw,1.8rem)] font-black text-primary leading-none">
                   {personal.stats.clients.number}
                 </div>
-                <div className="text-[0.7rem] text-muted-foreground mt-0.5 font-medium">
+                <div className="mt-1 flex items-start justify-center px-0.5 text-[0.7rem] leading-tight text-muted-foreground font-medium">
                   {personal.stats.clients.label}
                 </div>
               </div>
