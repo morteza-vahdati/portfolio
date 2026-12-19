@@ -9,8 +9,8 @@ const SECTIONS = [
 ];
 
 const NAV_LABELS = {
-  en: ["About", "Skills", "Experience", "Projects", "Contact"],
-  fa: ["درباره من", "مهارت‌ها", "تجربه کاری", "پروژه‌ها", "ارتباط"],
+  en: ["About", "Skills", "Experience", "Education", "Projects", "Contact"],
+  fa: ["درباره من", "مهارت‌ها", "تجربه کاری", "تحصیلات", "پروژه‌ها", "ارتباط"],
 };
 
 describe("Home (EN)", () => {

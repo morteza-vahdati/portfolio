@@ -44,6 +44,36 @@ describe("Section navigation", () => {
   });
 });
 
+describe("Education navigation", () => {
+  const locales = [
+    { locale: "en" as const, label: "Education", menu: "Open or close menu" },
+    { locale: "fa" as const, label: "تحصیلات", menu: "باز و بسته کردن منو" },
+  ];
+
+  locales.forEach(({ locale, label, menu }) => {
+    it(`opens education from the desktop menu in ${locale}`, () => {
+      cy.viewport(1280, 800);
+      cy.visitLocale(locale);
+      cy.contains("nav button", label).click();
+      cy.hash().should("eq", "#education");
+      cy.contains("nav button", label).should("have.attr", "aria-current", "location");
+      cy.wait(1200);
+      assertLandedUnderNavbar("education", OFFSET.desktop);
+    });
+
+    it(`opens education and closes the mobile menu in ${locale}`, () => {
+      cy.viewport(375, 667);
+      cy.visitLocale(locale);
+      cy.get(`[aria-label="${menu}"]`).click();
+      cy.get('[data-testid="mobile-menu"]').contains("button", label).click();
+      cy.get('[data-testid="mobile-menu"]').should("not.exist");
+      cy.hash().should("eq", "#education");
+      cy.wait(1200);
+      assertLandedUnderNavbar("education", OFFSET.mobile);
+    });
+  });
+});
+
 describe("Section navigation (mobile)", () => {
   beforeEach(() => {
     cy.viewport(375, 667);
