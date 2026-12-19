@@ -73,6 +73,7 @@ export function getExperience(locale: Locale) {
 export function getEducation(locale: Locale) {
   return getResumeData().education.map((edu) => ({
     ...edu,
+    isCurrent: edu.status.en === "In progress",
     degree: getLocalizedText(edu.degree, locale),
     school: getLocalizedText(edu.school, locale),
     period: getLocalizedText(edu.period, locale),
