@@ -19,6 +19,7 @@ const navItems = (locale: Locale) => [
   { key: "about", label: locale === "fa" ? "درباره من" : "About" },
   { key: "skills", label: locale === "fa" ? "مهارت‌ها" : "Skills" },
   { key: "experience", label: locale === "fa" ? "تجربه کاری" : "Experience" },
+  { key: "education", label: locale === "fa" ? "تحصیلات" : "Education" },
   { key: "projects", label: locale === "fa" ? "پروژه‌ها" : "Projects" },
   { key: "contact", label: locale === "fa" ? "ارتباط" : "Contact" },
 ]
@@ -37,6 +38,15 @@ export default function Navbar({ locale, onLocaleSwitch }: NavbarProps) {
 
   const homePath = `/${locale}`
   const isHome = pathname === homePath || pathname === "/"
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false)
+    }
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -122,7 +132,7 @@ export default function Navbar({ locale, onLocaleSwitch }: NavbarProps) {
 
   return (
     <>
-      <nav className="fixed top-0 inset-x-0 z-50 h-[64px] px-4 sm:px-8 flex items-center justify-between md:grid md:grid-cols-3 bg-white/60 dark:bg-white/5 backdrop-blur-xl border-b border-white/75 dark:border-white/10 transition-colors duration-400">
+      <nav className="fixed top-0 inset-x-0 z-50 h-[64px] px-4 sm:px-8 flex items-center justify-between gap-3 bg-white/60 dark:bg-white/5 backdrop-blur-xl border-b border-white/75 dark:border-white/10 transition-colors duration-400">
         <button
           onClick={goHome}
           className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold tracking-tight text-foreground cursor-pointer"
@@ -133,13 +143,14 @@ export default function Navbar({ locale, onLocaleSwitch }: NavbarProps) {
           <span>{personal.name}</span>
         </button>
 
-        <ul className="hidden md:flex gap-1 list-none md:justify-self-center">
+        <ul className="hidden lg:flex items-center gap-1 list-none">
           {navItems(locale).map((item) => (
             <li key={item.key}>
               <button
                 onClick={() => scrollTo(item.key)}
+                aria-current={activeKey === item.key ? "location" : undefined}
                 className={`
-                  text-sm md:text-xs lg:text-sm font-semibold px-2 md:px-2 lg:px-4 py-2 rounded-full 
+                  text-sm font-semibold px-2 xl:px-4 py-2 rounded-full
                   transition-all duration-200 cursor-pointer whitespace-nowrap
                   ${activeKey === item.key
                     ? "text-primary bg-primary/10 shadow-sm"
@@ -153,13 +164,13 @@ export default function Navbar({ locale, onLocaleSwitch }: NavbarProps) {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2 md:justify-self-end">
+        <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle locale={locale} />
           <LanguageToggle locale={locale} onSwitch={onLocaleSwitch} />
           <button
             ref={menuToggleRef}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1 p-1.5 cursor-pointer"
+            className="lg:hidden flex flex-col gap-1 p-1.5 cursor-pointer"
             aria-label={locale === "fa" ? "باز و بسته کردن منو" : "Open or close menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -190,12 +201,13 @@ export default function Navbar({ locale, onLocaleSwitch }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="fixed top-[64px] inset-x-0 z-40 flex flex-col px-4 sm:px-8 py-4 bg-white/60 dark:bg-white/5 backdrop-blur-xl border-b border-white/75 dark:border-white/10"
+            className="fixed top-[64px] inset-x-0 z-40 flex flex-col max-h-[calc(100dvh-64px)] overflow-y-auto px-4 sm:px-8 py-4 bg-white/60 dark:bg-white/5 backdrop-blur-xl border-b border-white/75 dark:border-white/10 lg:hidden"
           >
             {navItems(locale).map((item) => (
               <button
                 key={item.key}
                 onClick={() => scrollTo(item.key)}
+                aria-current={activeKey === item.key ? "location" : undefined}
                 className={`
                   py-3.5 font-semibold border-b border-border last:border-none 
                   transition-colors duration-150 cursor-pointer
