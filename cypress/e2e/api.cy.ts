@@ -96,6 +96,31 @@ describe("POST /api/contact — validation", () => {
       expect(res.body.errors).to.have.keys("name", "email");
     });
   });
+
+  it("rejects ratings outside the five-star scale", () => {
+    [6, -1, 1.5, "5", 1e100].forEach((rating, index) => {
+      post({ ...VALID, rating }, `10.0.4.${index + 1}`).then((res) => {
+        expect(res.status).to.eq(400);
+        expect(res.body.errors).to.have.property("rating");
+      });
+    });
+  });
+
+  it("rejects malformed or oversized email addresses", () => {
+    ["a@@example.com", "a@example.", "a".repeat(255) + "@example.com"].forEach((email, index) => {
+      post({ ...VALID, email }, `10.0.5.${index + 1}`).then((res) => {
+        expect(res.status).to.eq(400);
+        expect(res.body.errors).to.have.property("email");
+      });
+    });
+  });
+
+  it("rejects oversized names and messages", () => {
+    post({ ...VALID, name: "a".repeat(101), message: "a".repeat(5001) }, "10.0.6.1").then((res) => {
+      expect(res.status).to.eq(400);
+      expect(res.body.errors).to.have.keys("name", "message");
+    });
+  });
 });
 
 describe("POST /api/contact — rate limit", () => {

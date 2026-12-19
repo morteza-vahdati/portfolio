@@ -17,8 +17,10 @@ export function smtpConfigured(): boolean {
 }
 
 function template({ name, email, message, rating }: ContactPayload): string {
-  const stars = rating
-    ? `<tr><td style="padding:8px 0;color:#6b7280;font-size:13px;">Rating</td><td style="padding:8px 0;color:#1f2937;">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</td></tr>`
+  const starsByRating = ["", "★☆☆☆☆", "★★☆☆☆", "★★★☆☆", "★★★★☆", "★★★★★"]
+  const ratingStars = Number.isInteger(rating) ? starsByRating[rating] : undefined
+  const stars = ratingStars
+    ? `<tr><td style="padding:8px 0;color:#6b7280;font-size:13px;">Rating</td><td style="padding:8px 0;color:#1f2937;">${ratingStars}</td></tr>`
     : ""
 
   return `
